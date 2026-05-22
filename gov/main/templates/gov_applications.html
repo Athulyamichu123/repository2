@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            min-height:100vh;
+            background:
+            linear-gradient(rgba(5,15,25,0.92),rgba(5,15,25,0.95)),
+            url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=2070&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+            padding:20px 14px;
+            overflow-x:hidden;
+        }
+
+        .overlay{
+            position:fixed;
+            inset:0;
+            background:
+            radial-gradient(circle at top right,rgba(46,189,138,0.08),transparent 25%),
+            radial-gradient(circle at bottom left,rgba(33,154,110,0.08),transparent 30%);
+            z-index:0;
+        }
+
+        .main-container{
+            position:relative;
+            z-index:2;
+            max-width:1600px;
+            margin:auto;
+        }
+
+        /* HEADER */
+
+        .top-header{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .dashboard-tag{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:7px 16px;
+            border-radius:30px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.10);
+            color:#d9fff0;
+            font-size:12px;
+            backdrop-filter:blur(10px);
+            margin-bottom:14px;
+        }
+
+        .top-header h1{
+            font-size:2rem;
+            font-weight:800;
+            line-height:1.1;
+            background:linear-gradient(to right,#ffffff,#b9ffe2);
+            -webkit-background-clip:text;
+            color:transparent;
+            margin-bottom:8px;
+        }
+
+        .top-header p{
+            color:#d2dde3;
+            font-size:12px;
+            max-width:600px;
+            margin:auto;
+            line-height:1.5;
+        }
+
+        /* GRID */
+
+        .applications-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:14px;
+        }
+
+        /* CARD */
+
+        .application-card{
+            position:relative;
+            overflow:hidden;
+            border-radius:16px;
+            background:rgba(255,255,255,0.97);
+            border:1px solid rgba(255,255,255,0.2);
+            box-shadow:
+            0 8px 20px rgba(0,0,0,0.14);
+            transition:0.3s ease;
+            animation:fadeUp 0.4s ease forwards;
+            opacity:0;
+        }
+
+        .application-card:hover{
+            transform:translateY(-4px);
+            box-shadow:0 14px 28px rgba(0,0,0,0.20);
+        }
+
+        .application-card::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:4px;
+            background:linear-gradient(to right,#00b894,#00cec9);
+        }
+
+        /* CARD HEADER */
+
+        .card-header{
+            padding:14px 14px 10px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:10px;
+        }
+
+        .user-box{
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .user-avatar{
+            width:40px;
+            height:40px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#00b894,#00cec9);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:16px;
+            font-weight:700;
+        }
+
+        .user-details h2{
+            font-size:14px;
+            color:#10232d;
+            margin-bottom:2px;
+        }
+
+        .user-details span{
+            color:#6b7d86;
+            font-size:10px;
+        }
+
+        /* STATUS */
+
+        .status{
+            padding:4px 10px;
+            border-radius:20px;
+            font-size:9px;
+            font-weight:700;
+            letter-spacing:0.3px;
+            white-space:nowrap;
+        }
+
+        .pending{
+            background:#fff4d8;
+            color:#b77900;
+        }
+
+        .approved{
+            background:#ddf8e8;
+            color:#157347;
+        }
+
+        .rejected{
+            background:#ffe1e1;
+            color:#bb2d3b;
+        }
+
+        /* BODY */
+
+        .card-body{
+            padding:0 14px 14px;
+        }
+
+        /* SCHEME */
+
+        .scheme-box{
+            background:linear-gradient(135deg,#effff9,#dbf9ed);
+            border:1px solid #c5eed8;
+            padding:10px;
+            border-radius:12px;
+            margin-bottom:12px;
+        }
+
+        .scheme-label{
+            font-size:8px;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            font-weight:700;
+            color:#198754;
+            margin-bottom:5px;
+        }
+
+        .scheme-name{
+            font-size:13px;
+            font-weight:700;
+            color:#103a28;
+        }
+
+        /* INFO */
+
+        .info-grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:8px;
+            margin-bottom:12px;
+        }
+
+        .info-card{
+            background:#f7fafb;
+            border-radius:10px;
+            padding:8px;
+            border:1px solid #edf1f3;
+            transition:0.3s;
+        }
+
+        .info-card:hover{
+            background:#f0fffa;
+            border-color:#b9eedb;
+        }
+
+        .info-title{
+            font-size:8px;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            font-weight:700;
+            color:#17805b;
+            margin-bottom:4px;
+        }
+
+        .info-value{
+            color:#1b2e35;
+            font-size:11px;
+            font-weight:600;
+            word-break:break-word;
+        }
+
+        /* CERTIFICATE */
+
+        .certificate-area{
+            margin-bottom:12px;
+        }
+
+        .certificate-link{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:6px;
+            text-decoration:none;
+            background:linear-gradient(to right,#eef6ff,#e3f0ff);
+            border:1px solid #d5e6ff;
+            color:#1557b0;
+            font-weight:600;
+            font-size:11px;
+            padding:8px;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .certificate-link:hover{
+            transform:translateY(-1px);
+            background:#dcebff;
+        }
+
+        .no-file{
+            display:block;
+            text-align:center;
+            background:#fff0f0;
+            color:#c62828;
+            padding:8px;
+            border-radius:10px;
+            font-size:11px;
+            font-weight:600;
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+            display:flex;
+            gap:8px;
+        }
+
+        .approve-btn,
+        .reject-btn{
+            flex:1;
+            text-align:center;
+            padding:8px;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:700;
+            font-size:11px;
+            transition:0.3s;
+        }
+
+        .approve-btn{
+            background:linear-gradient(135deg,#00a86b,#00c781);
+            color:white;
+            box-shadow:0 6px 14px rgba(0,168,107,0.18);
+        }
+
+        .approve-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .reject-btn{
+            background:linear-gradient(135deg,#dc3545,#ff4f5e);
+            color:white;
+            box-shadow:0 6px 14px rgba(220,53,69,0.18);
+        }
+
+        .reject-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        /* EMPTY */
+
+        .empty-state{
+            background:rgba(255,255,255,0.95);
+            padding:50px 20px;
+            border-radius:22px;
+            text-align:center;
+            color:#5f6f78;
+        }
+
+        .empty-state h2{
+            margin-top:12px;
+            margin-bottom:6px;
+            color:#183540;
+            font-size:20px;
+        }
+
+        .empty-state p{
+            font-size:13px;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .application-card:nth-child(1){ animation-delay:0.03s; }
+        .application-card:nth-child(2){ animation-delay:0.06s; }
+        .application-card:nth-child(3){ animation-delay:0.09s; }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            .applications-grid{
+                grid-template-columns:repeat(2,1fr);
+            }
+
+            .top-header h1{
+                font-size:1.7rem;
+            }
+        }
+
+        @media(max-width:500px){
+
+            .applications-grid{
+                grid-template-columns:1fr;
+            }
+
+            .card-header{
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            .buttons{
+                flex-direction:column;
+            }
+
+            .top-header h1{
+                font-size:1.5rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="main-container">
+
+    <div class="top-header">
+
+        <div class="dashboard-tag">
+            📋 Government Scheme Portal
+        </div>
+
+        <h1>Applications Dashboard</h1>
+
+        <p>
+            Review user applications and verify uploaded certificates.
+        </p>
+
+    </div>
+
+    {% if apps %}
+
+    <div class="applications-grid">
+
+        {% for a in apps %}
+
+        <div class="application-card">
+
+            <div class="card-header">
+
+                <div class="user-box">
+
+                    <div class="user-avatar">
+                        {{ a.user.username|slice:":1"|upper }}
+                    </div>
+
+                    <div class="user-details">
+                        <h2>{{ a.user.username }}</h2>
+                        <span>ID : #{{ a.id }}</span>
+                    </div>
+
+                </div>
+
+                {% if a.status == "Pending" %}
+
+                    <div class="status pending">
+                        ⏳ Pending
+                    </div>
+
+                {% elif a.status == "Approved" %}
+
+                    <div class="status approved">
+                        ✓ Approved
+                    </div>
+
+                {% elif a.status == "Rejected" %}
+
+                    <div class="status rejected">
+                        ✗ Rejected
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="scheme-box">
+
+                    <div class="scheme-label">
+                        Scheme
+                    </div>
+
+                    <div class="scheme-name">
+                        {{ a.scheme.name }}
+                    </div>
+
+                </div>
+
+                <div class="info-grid">
+
+                    <div class="info-card">
+                        <div class="info-title">🎂 Age</div>
+                        <div class="info-value">
+                            {{ a.user.profile.age }}
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">💰 Income</div>
+                        <div class="info-value">
+                            ₹ {{ a.user.profile.income }}
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">💼 Job</div>
+                        <div class="info-value">
+                            {{ a.user.profile.occupation }}
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-title">📍 Place</div>
+                        <div class="info-value">
+                            {{ a.user.profile.location }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="certificate-area">
+
+                    {% if a.income_certificate %}
+
+                    <a href="{{ a.income_certificate.url }}" target="_blank" class="certificate-link">
+                        📄 View Certificate
+                    </a>
+
+                    {% else %}
+
+                    <span class="no-file">
+                        ⚠ No Certificate
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="buttons">
+
+                    <a href="/approve/{{ a.id }}/" class="approve-btn">
+                        ✓ Approve
+                    </a>
+
+                    <a href="/reject/{{ a.id }}/" class="reject-btn">
+                        ✗ Reject
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div style="font-size:50px;">📭</div>
+
+        <h2>No Applications Found</h2>
+
+        <p>
+            Applications will appear here after users apply.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

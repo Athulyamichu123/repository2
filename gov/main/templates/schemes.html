@@ -1,0 +1,9 @@
+<h2>All Government Schemes</h2>
+
+{% for s in schemes %}
+    <h3>{{ s.name }}</h3>
+    <p>{{ s.description }}</p>
+    <p>Min Age: {{ s.min_age }}</p>
+    <p>Max Income: {{ s.max_income }}</p>
+    <hr>
+{% endfor %}

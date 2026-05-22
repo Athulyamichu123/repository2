@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Scheme</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .box {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px;
+            background: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-back {
+            background: gray;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Apply Scheme</h2>
+
+    <h3>{{ scheme.name }}</h3>
+
+    <p>{{ scheme.description }}</p>
+
+    <p><b>Category:</b> {{ scheme.category }}</p>
+    <p><b>Min Age:</b> {{ scheme.min_age }}</p>
+    <p><b>Max Income:</b> {{ scheme.max_income }}</p>
+
+    <hr>
+
+    <p>Are you sure you want to apply for this scheme?</p>
+
+    <!-- CONFIRM APPLY -->
+    <a class="btn" href="/my_applications/{{ scheme.id }}/"></a>
+        Yes, Apply Now
+    </a>
+
+    <!-- BACK -->
+    <a class="btn btn-back" href="/recommended/">
+        Cancel
+    </a>
+
+</div>
+
+</body>
+</html>

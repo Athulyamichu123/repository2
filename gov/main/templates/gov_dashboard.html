@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gov Portal | Full Screen Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html,body{
+            width:100%;
+            min-height:100%;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            min-height:100vh;
+            background:
+            linear-gradient(135deg,#eef8ff,#f7fffb);
+            overflow-x:hidden;
+            position:relative;
+        }
+
+        /* background circles */
+
+        body::before{
+            content:"";
+            position:fixed;
+            top:-120px;
+            right:-120px;
+            width:420px;
+            height:420px;
+            border-radius:50%;
+            background:rgba(0,200,150,0.10);
+            filter:blur(25px);
+            z-index:0;
+        }
+
+        body::after{
+            content:"";
+            position:fixed;
+            bottom:-120px;
+            left:-120px;
+            width:420px;
+            height:420px;
+            border-radius:50%;
+            background:rgba(0,150,255,0.08);
+            filter:blur(25px);
+            z-index:0;
+        }
+
+        /* wrapper */
+
+        .dashboard-wrapper{
+            position:relative;
+            z-index:2;
+            width:100%;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:35px;
+        }
+
+        /* dashboard card */
+
+        .gov-card{
+            width:100%;
+            max-width:1450px;
+            min-height:92vh;
+            background:rgba(255,255,255,0.88);
+            backdrop-filter:blur(15px);
+            border-radius:40px;
+            border:1px solid rgba(255,255,255,0.7);
+            box-shadow:
+            0 18px 45px rgba(0,0,0,0.08);
+            overflow:hidden;
+            animation:fadeUp 0.5s ease;
+        }
+
+        .gov-inner{
+            padding:55px;
+        }
+
+        /* header */
+
+        .gov-header{
+            text-align:center;
+            margin-bottom:55px;
+        }
+
+        .gov-header h2{
+            font-size:3.3rem;
+            font-weight:800;
+            background:linear-gradient(to right,#00997b,#00b89c);
+            -webkit-background-clip:text;
+            color:transparent;
+            margin-bottom:16px;
+        }
+
+        .header-badge{
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            background:#ffffff;
+            padding:12px 26px;
+            border-radius:50px;
+            border:1px solid #ddeff2;
+            color:#19836d;
+            font-size:14px;
+            font-weight:600;
+            box-shadow:0 6px 18px rgba(0,0,0,0.04);
+        }
+
+        /* grid */
+
+        .action-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:28px;
+        }
+
+        /* cards */
+
+        .gov-link{
+            position:relative;
+            overflow:hidden;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:28px;
+            border-radius:30px;
+            background:#ffffff;
+            text-decoration:none;
+            border:1px solid #edf4f7;
+            transition:0.35s ease;
+            box-shadow:
+            0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .gov-link:hover{
+            transform:translateY(-8px);
+            border-color:#bfe9de;
+            box-shadow:
+            0 22px 40px rgba(0,0,0,0.10);
+        }
+
+        .gov-link::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(135deg,rgba(0,200,150,0.05),transparent);
+            opacity:0;
+            transition:0.3s;
+        }
+
+        .gov-link:hover::before{
+            opacity:1;
+        }
+
+        .link-content{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .link-icon{
+            width:72px;
+            height:72px;
+            border-radius:22px;
+            background:linear-gradient(135deg,#00c896,#00a8ff);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:2rem;
+            box-shadow:
+            0 10px 25px rgba(0,180,140,0.20);
+            flex-shrink:0;
+        }
+
+        .link-text{
+            font-size:1.15rem;
+            font-weight:700;
+            color:#173943;
+        }
+
+        .link-arrow{
+            font-size:2rem;
+            color:#00a889;
+            transition:0.3s;
+        }
+
+        .gov-link:hover .link-arrow{
+            transform:translateX(8px);
+        }
+
+        /* divider */
+
+        .divider{
+            width:100%;
+            height:1px;
+            background:linear-gradient(to right,transparent,#dbe7ea,transparent);
+            margin:50px 0 35px;
+        }
+
+        /* logout */
+
+        .logout-wrapper{
+            display:flex;
+            justify-content:center;
+        }
+
+        .logout-link{
+            max-width:420px;
+            width:100%;
+            background:#fff7f7;
+            border:1px solid #ffe0e0;
+        }
+
+        .logout-link .link-icon{
+            background:linear-gradient(135deg,#ff7c7c,#ff9f7c);
+            box-shadow:
+            0 10px 25px rgba(255,120,120,0.20);
+        }
+
+        .logout-link .link-text{
+            color:#cc4d4d;
+        }
+
+        .logout-link .link-arrow{
+            color:#d46c6c;
+        }
+
+        /* footer */
+
+        .gov-footer{
+            text-align:center;
+            margin-top:45px;
+            color:#6f8792;
+            font-size:13px;
+            letter-spacing:0.5px;
+        }
+
+        /* animation */
+
+        @keyframes fadeUp{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* responsive */
+
+        @media(max-width:1000px){
+
+            .gov-inner{
+                padding:42px;
+            }
+
+            .gov-header h2{
+                font-size:2.7rem;
+            }
+        }
+
+        @media(max-width:700px){
+
+            .dashboard-wrapper{
+                padding:18px;
+            }
+
+            .gov-card{
+                border-radius:28px;
+            }
+
+            .gov-inner{
+                padding:26px;
+            }
+
+            .gov-header h2{
+                font-size:2rem;
+            }
+
+            .action-grid{
+                grid-template-columns:1fr;
+                gap:20px;
+            }
+
+            .gov-link{
+                padding:22px;
+            }
+
+            .link-icon{
+                width:58px;
+                height:58px;
+                font-size:1.5rem;
+                border-radius:18px;
+            }
+
+            .link-text{
+                font-size:1rem;
+            }
+
+            .link-arrow{
+                font-size:1.5rem;
+            }
+        }
+
+        @media(max-width:500px){
+
+            .gov-header h2{
+                font-size:1.7rem;
+            }
+
+            .header-badge{
+                font-size:11px;
+                padding:8px 18px;
+            }
+
+            .gov-inner{
+                padding:22px;
+            }
+
+            .gov-link{
+                padding:18px;
+                border-radius:22px;
+            }
+
+            .link-content{
+                gap:14px;
+            }
+
+            .link-icon{
+                width:50px;
+                height:50px;
+                font-size:1.3rem;
+                border-radius:16px;
+            }
+
+            .link-text{
+                font-size:0.92rem;
+            }
+
+            .link-arrow{
+                font-size:1.3rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <div class="gov-card">
+
+        <div class="gov-inner">
+
+            <div class="gov-header">
+
+                <h2>🏛️ Government Dashboard</h2>
+
+                <div class="header-badge">
+                    <span>⚙️</span> Official Administrative Portal
+                </div>
+
+            </div>
+
+            <!-- All original links preserved exactly -->
+
+            <div class="action-grid">
+
+                <!-- Add Scheme -->
+
+                <a href="/add_scheme/" class="gov-link">
+
+                    <div class="link-content">
+
+                        <div class="link-icon">➕</div>
+
+                        <span class="link-text">Add Scheme</span>
+
+                    </div>
+
+                    <div class="link-arrow">→</div>
+
+                </a>
+
+                <!-- View Schemes -->
+
+                <a href="/view_schemes/" class="gov-link">
+
+                    <div class="link-content">
+
+                        <div class="link-icon">📜</div>
+
+                        <span class="link-text">View Schemes</span>
+
+                    </div>
+
+                    <div class="link-arrow">→</div>
+
+                </a>
+
+                <!-- View Applications -->
+
+                <a href="{% url 'gov_applications' %}" class="gov-link">
+
+                    <div class="link-content">
+
+                        <div class="link-icon">📋</div>
+
+                        <span class="link-text">View Applications</span>
+
+                    </div>
+
+                    <div class="link-arrow">→</div>
+
+                </a>
+
+                <!-- Government Reports -->
+
+                <a href="{% url 'gov_reports' %}" class="gov-link">
+
+                    <div class="link-content">
+
+                        <div class="link-icon">📊</div>
+
+                        <span class="link-text">Government Reports</span>
+
+                    </div>
+
+                    <div class="link-arrow">→</div>
+
+                </a>
+
+                <!-- Scheme Report -->
+
+                <a href="{% url 'scheme_report' %}" class="gov-link">
+
+                    <div class="link-content">
+
+                        <div class="link-icon">📈</div>
+
+                        <span class="link-text">Scheme Report</span>
+
+                    </div>
+
+                    <div class="link-arrow">→</div>
+
+                </a>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Logout link -->
+
+            <div class="logout-wrapper">
+
+                <a href="/logout/" class="gov-link logout-link">
+
+                    <div class="link-content">
+
+                        <div class="link-icon">🚪</div>
+
+                        <span class="link-text">Logout</span>
+
+                    </div>
+
+                    <div class="link-arrow">↪</div>
+
+                </a>
+
+            </div>
+
+            <div class="gov-footer">
+
+                🔒 Secure Government Portal · Manage Welfare Schemes
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

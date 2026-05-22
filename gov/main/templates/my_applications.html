@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:35px;
+            color:#333;
+            font-size:34px;
+        }
+
+        .application-card{
+            background:white;
+            padding:25px;
+            margin-bottom:25px;
+            border-radius:16px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            border-left:6px solid #4e73df;
+            transition:0.3s;
+        }
+
+        .application-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .application-card h3{
+            color:#4e73df;
+            margin-bottom:15px;
+            font-size:24px;
+        }
+
+        .application-card p{
+            font-size:16px;
+            color:#555;
+            margin-bottom:10px;
+        }
+
+        .empty-box{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            color:#777;
+            font-size:18px;
+        }
+
+        .status{
+            font-weight:bold;
+            color:#1cc88a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>My Applications</h2>
+
+        {% for a in apps %}
+            <div class="application-card">
+
+                <h3>{{ a.scheme.name }}</h3>
+
+                <p>Status: 
+                    <span class="status">{{ a.status }}</span>
+                </p>
+
+                <p>Date: {{ a.applied_date }}</p>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-box">
+                <p>No applications yet</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

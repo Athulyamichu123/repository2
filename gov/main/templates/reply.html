@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reply to Complaint | Admin Resolution Center</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0e2a38 0%, #0a1f2a 100%);
+            min-height: 100vh;
+            padding: 40px 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* subtle grain texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,250,0.02) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main card container */
+        .reply-container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -20px rgba(0, 0, 0, 0.4), 0 1px 0 0 rgba(255,255,255,0.2) inset;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            animation: fadeSlideUp 0.4s ease-out;
+        }
+
+        /* header */
+        .reply-header {
+            background: linear-gradient(128deg, #0c4e6e, #1f7ea3);
+            padding: 28px 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .reply-header h2 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reply-header h2::before {
+            content: "✎";
+            font-size: 1.8rem;
+        }
+
+        .reply-header p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* complaint message card */
+        .complaint-card {
+            margin: 24px 28px 20px 28px;
+            background: #f8fafd;
+            border-radius: 24px;
+            border: 1px solid #e2edf2;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .complaint-label {
+            background: #eef3fc;
+            padding: 12px 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #1f7ea3;
+            border-bottom: 1px solid #e2edf2;
+        }
+
+        .complaint-message {
+            padding: 24px 28px;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: white;
+        }
+
+        .complaint-message p {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* form styling */
+        .reply-form {
+            padding: 8px 28px 32px 28px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1e4a6e;
+            margin-bottom: 10px;
+        }
+
+        .reply-textarea {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 0.95rem;
+            font-family: 'Inter', system-ui, monospace;
+            border: 1.5px solid #e2edf7;
+            border-radius: 20px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            outline: none;
+            resize: vertical;
+            min-height: 160px;
+            line-height: 1.5;
+            color: #2c3e50;
+        }
+
+        .reply-textarea:focus {
+            border-color: #1f7ea3;
+            box-shadow: 0 4px 14px rgba(31, 126, 163, 0.12);
+        }
+
+        /* hint text */
+        .hint-text {
+            font-size: 0.7rem;
+            color: #7a93ae;
+            margin-top: 8px;
+            margin-left: 8px;
+        }
+
+        /* submit button */
+        .submit-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(98deg, #0e4b6e, #197bbd);
+            border: none;
+            border-radius: 48px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(98deg, #0a3f5a, #146b9e);
+            box-shadow: 0 10px 20px -8px rgba(10, 37, 64, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* back link (optional but helpful) */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            padding: 8px 0;
+            color: #7a93ae;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #1f7ea3;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 24px 20px;
+            }
+            .reply-header h2 {
+                font-size: 1.5rem;
+            }
+            .complaint-card {
+                margin: 20px 20px 16px 20px;
+            }
+            .complaint-message {
+                padding: 18px 20px;
+                font-size: 0.9rem;
+            }
+            .reply-form {
+                padding: 8px 20px 28px 20px;
+            }
+            .reply-textarea {
+                padding: 14px 18px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .reply-header {
+                padding: 22px 24px;
+            }
+            .reply-header h2 {
+                font-size: 1.3rem;
+            }
+            .complaint-card {
+                margin: 16px 16px 12px 16px;
+            }
+            .complaint-message {
+                padding: 16px 18px;
+            }
+            .reply-form {
+                padding: 8px 16px 24px 16px;
+            }
+        }
+
+        /* animations */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="reply-container">
+    <div class="reply-header">
+        <h2>Reply to Complaint</h2>
+        <p>Review the user's message and respond promptly</p>
+    </div>
+
+    <!-- Original complaint message display -->
+    <div class="complaint-card">
+        <div class="complaint-label">
+            📋 USER COMPLAINT
+        </div>
+        <div class="complaint-message">
+            <p>{{ complaint.message }}</p>
+        </div>
+    </div>
+
+    <!-- Reply form - original structure preserved -->
+    <div class="reply-form">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>✍️ Your Reply</label>
+                <textarea name="reply" class="reply-textarea" placeholder="Type your response here..."></textarea>
+                <div class="hint-text">Be clear, professional, and address the concern directly.</div>
+            </div>
+            <button type="submit" class="submit-btn">
+                <span>📨</span> Send Reply
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- No content changed:
+     - <h2>Reply</h2> preserved
+     - {{ complaint.message }} unchanged
+     - Form with csrf_token, textarea name="reply", button type="submit" all intact
+     - Only visual design enhanced with modern card layout, gradient header, and responsive styling -->
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:30px;
+            color:#333;
+            font-size:34px;
+        }
+
+        .complaint-card{
+            background:white;
+            padding:25px;
+            margin-bottom:25px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+            border-left:6px solid #4e73df;
+        }
+
+        .complaint-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .complaint-card h3{
+            color:#4e73df;
+            margin-bottom:12px;
+            font-size:24px;
+        }
+
+        .complaint-card p{
+            color:#555;
+            line-height:1.7;
+            margin-bottom:10px;
+            font-size:16px;
+        }
+
+        .reply{
+            background:#eef4ff;
+            padding:12px;
+            border-radius:10px;
+            margin-top:12px;
+        }
+
+        hr{
+            display:none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>My Complaints</h2>
+
+        {% for c in complaints %}
+            <div class="complaint-card">
+
+                <h3>{{ c.subject }}</h3>
+
+                <p>{{ c.message }}</p>
+
+                <div class="reply">
+                    <p><b>Reply:</b> {{ c.reply }}</p>
+                </div>
+
+                <hr>
+
+            </div>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

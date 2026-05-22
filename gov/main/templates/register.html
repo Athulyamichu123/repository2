@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .register-box{
+            width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e3a8a;
+        }
+
+        input, select{
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #1d4ed8;
+        }
+
+        .error{
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2>Register</h2>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="text"
+               name="username"
+               placeholder="Username"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <!-- ROLE -->
+
+        <select name="role" id="role" required>
+
+            <option value="">Select Role</option>
+
+            <option value="user">Public User</option>
+
+            <option value="gov">Government Officer</option>
+
+        </select>
+
+        <!-- GOVERNMENT FIELDS -->
+
+        <div id="gov-fields" style="display:none;">
+
+            <input type="text"
+                   name="department"
+                   placeholder="Department Name">
+
+            <input type="text"
+                   name="employee_id"
+                   placeholder="Employee ID">
+
+            <input type="text"
+                   name="office_name"
+                   placeholder="Office Name">
+
+            <input type="text"
+                   name="designation"
+                   placeholder="Designation">
+
+            <input type="text"
+                   name="gov_code"
+                   placeholder="Government Secret Code">
+
+        </div>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+document.getElementById('role').addEventListener('change', function () {
+
+    let govFields = document.getElementById('gov-fields');
+
+    if (this.value === 'gov') {
+
+        govFields.style.display = 'block';
+
+    } else {
+
+        govFields.style.display = 'none';
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nexus Profile | Dynamic Identity Suite</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: radial-gradient(circle at 10% 30%, #0b2b3b, #05161f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: relative;
+            backdrop-filter: blur(2px);
+        }
+
+        /* decorative animated grain */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMDMiLz48L3N2Zz4=');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* modern glassmorphic card */
+        .glass-panel {
+            width: 520px;
+            max-width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(0px);
+            border-radius: 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            transition: all 0.2s ease;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .profile-container {
+            padding: 32px 32px 40px;
+        }
+
+        /* header with subtle accent */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-header h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0a2f44, #136b9c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-header p {
+            font-size: 0.85rem;
+            color: #5c6f87;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* modern form styling */
+        .modern-form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #1e4a6e;
+            margin-left: 4px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            border: 1.5px solid #e2edf7;
+            border-radius: 24px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            outline: none;
+            font-family: 'Inter', monospace;
+            font-weight: 500;
+            color: #0a2540;
+        }
+
+        input:focus, select:focus {
+            border-color: #1f7ea3;
+            box-shadow: 0 4px 12px rgba(25, 118, 161, 0.15);
+            background: white;
+        }
+
+        /* dynamic sections with smooth reveal */
+        .dynamic-section {
+            background: #f8fbfe;
+            border-radius: 28px;
+            padding: 18px 20px;
+            margin-top: 16px;
+            margin-bottom: 8px;
+            border-left: 5px solid #1f7ea3;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .dynamic-section h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #145c7a;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 3px solid #2c8eb3;
+            padding-left: 12px;
+        }
+
+        .dynamic-section input {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 1px solid #dce9f2;
+        }
+
+        .dynamic-section input:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* button modern */
+        .glow-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(98deg, #0e4b6e, #197bbd);
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 28px;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(10, 37, 64, 0.2);
+            letter-spacing: 0.3px;
+        }
+
+        .glow-button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(98deg, #0a3f5a, #146b9e);
+            box-shadow: 0 14px 28px rgba(0, 20, 40, 0.25);
+        }
+
+        .view-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+        }
+
+        .view-link a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #197bbd;
+            border-bottom: 1.5px dashed #9bc0d4;
+            padding-bottom: 2px;
+            transition: 0.2s;
+        }
+
+        .view-link a:hover {
+            color: #0a3f5a;
+            border-bottom-style: solid;
+        }
+
+        /* small note */
+        .hint-text {
+            font-size: 0.7rem;
+            color: #6c819a;
+            margin-top: -8px;
+            margin-bottom: 6px;
+            margin-left: 12px;
+        }
+
+        /* responsiveness */
+        @media (max-width: 560px) {
+            .profile-container {
+                padding: 24px 20px;
+            }
+            .glass-panel {
+                border-radius: 32px;
+            }
+        }
+
+        /* hide default spinners on number fields for cleaner look */
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[number]::-webkit-outer-spin-button {
+            opacity: 0.5;
+        }
+    </style>
+
+    <script>
+        // Core occupation toggling (preserved logic, enhanced)
+        function showFields() {
+            let value = document.getElementById("occupation").value;
+            
+            const farmerDiv = document.getElementById("farmer");
+            const studentDiv = document.getElementById("student");
+            const employeeDiv = document.getElementById("employee");
+            const businessDiv = document.getElementById("business");
+            
+            // hide all dynamic containers
+            if(farmerDiv) farmerDiv.style.display = "none";
+            if(studentDiv) studentDiv.style.display = "none";
+            if(employeeDiv) employeeDiv.style.display = "none";
+            if(businessDiv) businessDiv.style.display = "none";
+            
+            if(value === "Farmer" && farmerDiv) farmerDiv.style.display = "block";
+            if(value === "Student" && studentDiv) studentDiv.style.display = "block";
+            if(value === "Employee" && employeeDiv) employeeDiv.style.display = "block";
+            if(value === "Business" && businessDiv) businessDiv.style.display = "block";
+        }
+
+        // additional safety: trigger on page load in case occupation pre-filled (Django context)
+        window.addEventListener("DOMContentLoaded", function() {
+            // Ensure occupation select reflects existing value (if any)
+            const occSelect = document.getElementById("occupation");
+            if(occSelect && occSelect.value) {
+                showFields();
+            } else {
+                // if empty, hide any visible sections
+                document.getElementById("farmer").style.display = "none";
+                document.getElementById("student").style.display = "none";
+                document.getElementById("employee").style.display = "none";
+                document.getElementById("business").style.display = "none";
+            }
+            
+            // Additional realtime phone formatting optional but keep validation clean
+            const phoneInput = document.querySelector('input[name="phone"]');
+            const aadhaarInput = document.querySelector('input[name="aadhaar"]');
+            
+            // Client side sanitization: prevents letters in phone/aadhaar but keeps original validation
+            if(phoneInput) {
+                phoneInput.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);
+                });
+            }
+            if(aadhaarInput) {
+                aadhaarInput.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/[^0-9]/g, '').slice(0,12);
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+
+<div class="glass-panel">
+    <div class="profile-container">
+        <div class="brand-header">
+            <h2>✦ Enter Your Profile</h2>
+            <p>secure | adaptable | verified</p>
+        </div>
+
+        <form method="post" id="profileForm" class="modern-form">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text"
+                       name="name"
+                       value="{{ profile.name }}"
+                       required
+                       minlength="3"
+                       pattern="[A-Za-z ]+"
+                       title="Only letters allowed"
+                       placeholder="e.g., Arjun Mehta">
+            </div>
+
+            <!-- Age + inline hint -->
+            <div class="input-group">
+                <label>Age</label>
+                <input type="number"
+                       name="age"
+                       value="{{ profile.age }}"
+                       required
+                       min="1"
+                       max="100"
+                       placeholder="18-100">
+            </div>
+
+            <!-- Income -->
+            <div class="input-group">
+                <label>Annual Income (USD / INR)</label>
+                <input type="number"
+                       name="income"
+                       value="{{ profile.income }}"
+                       required
+                       min="0"
+                       placeholder="0">
+            </div>
+
+            <!-- Location -->
+            <div class="input-group">
+                <label>Location</label>
+                <input type="text"
+                       name="location"
+                       value="{{ profile.location }}"
+                       required
+                       placeholder="City, State">
+            </div>
+
+            <!-- Phone -->
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text"
+                       name="phone"
+                       value="{{ profile.phone }}"
+                       required
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       title="Enter valid 10 digit phone number"
+                       placeholder="9876543210">
+                <div class="hint-text">10-digit mobile number</div>
+            </div>
+
+            <!-- Aadhaar -->
+            <div class="input-group">
+                <label>Aadhaar Number</label>
+                <input type="text"
+                       name="aadhaar"
+                       value="{{ profile.aadhaar }}"
+                       required
+                       pattern="[0-9]{12}"
+                       maxlength="12"
+                       title="Enter valid 12 digit Aadhaar number"
+                       placeholder="1234 5678 9012">
+                <div class="hint-text">12-digit UIDAI number</div>
+            </div>
+
+            <!-- Occupation dropdown -->
+            <div class="input-group">
+                <label>Occupation</label>
+                <select name="occupation"
+                        id="occupation"
+                        onchange="showFields()"
+                        required>
+                    <option value="">— Select Category —</option>
+                    <option value="Farmer">🌾 Farmer</option>
+                    <option value="Student">📚 Student</option>
+                    <option value="Employee">💼 Employee</option>
+                    <option value="Business">🏢 Business</option>
+                </select>
+            </div>
+
+            <!-- ========== DYNAMIC OCCUPATION SECTIONS ========== -->
+            <!-- Farmer block -->
+            <div id="farmer" style="display:none;" class="dynamic-section">
+                <h4>🌱 Agri Profile</h4>
+                Land Size (acres):
+                <input name="land_size"
+                       value="{{ profile.land_size }}"
+                       type="number"
+                       min="0"
+                       step="any"
+                       placeholder="e.g., 5.2">
+                Crop Type:
+                <input name="crop_type"
+                       value="{{ profile.crop_type }}"
+                       placeholder="Wheat / Rice / Cotton">
+            </div>
+
+            <!-- Student block -->
+            <div id="student" style="display:none;" class="dynamic-section">
+                <h4>🎓 Academic Details</h4>
+                Education Level:
+                <input name="education_level"
+                       value="{{ profile.education_level }}"
+                       placeholder="High School / Bachelor / Master">
+                Institution:
+                <input name="institution"
+                       value="{{ profile.institution }}"
+                       placeholder="University or School Name">
+            </div>
+
+            <!-- Employee block -->
+            <div id="employee" style="display:none;" class="dynamic-section">
+                <h4>📌 Employment</h4>
+                Company Name:
+                <input name="company_name"
+                       value="{{ profile.company_name }}"
+                       placeholder="Google / Infosys / etc">
+                Monthly Salary (USD/INR):
+                <input name="salary"
+                       value="{{ profile.salary }}"
+                       type="number"
+                       min="0"
+                       placeholder="Gross salary">
+            </div>
+
+            <!-- Business block -->
+            <div id="business" style="display:none;" class="dynamic-section">
+                <h4>🏷️ Business Profile</h4>
+                Business Name:
+                <input name="business_name"
+                       value="{{ profile.business_name }}"
+                       placeholder="Brand or legal name">
+                Business Type:
+                <input name="business_type"
+                       value="{{ profile.business_type }}"
+                       placeholder="Retail, Tech, Services, etc">
+            </div>
+
+            <button type="submit" class="glow-button">⟳ Save & Update</button>
+        </form>
+
+        <div class="view-link">
+            <a href="/view-profile/">📄 View full profile →</a>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced validation (preserves original checks + additional UX) -->
+<script>
+    (function() {
+        // preserve original validation logic but with smooth alerts & modern style
+        const form = document.getElementById("profileForm");
+        
+        // helper to show alert and prevent default
+        function validateForm(event) {
+            // get fields exactly as original requirements
+            const phoneInput = document.querySelector('input[name="phone"]');
+            const aadhaarInput = document.querySelector('input[name="aadhaar"]');
+            const ageInput = document.querySelector('input[name="age"]');
+            
+            let phone = phoneInput ? phoneInput.value.trim() : "";
+            let aadhaar = aadhaarInput ? aadhaarInput.value.trim() : "";
+            let age = ageInput ? ageInput.value : "";
+            
+            const phonePattern = /^[0-9]{10}$/;
+            const aadhaarPattern = /^[0-9]{12}$/;
+            
+            // phone validation (exactly as original)
+            if(!phonePattern.test(phone)) {
+                alert("❌ Phone number must be exactly 10 digits");
+                event.preventDefault();
+                return false;
+            }
+            
+            // aadhaar validation
+            if(!aadhaarPattern.test(aadhaar)) {
+                alert("❌ Aadhaar number must be exactly 12 digits");
+                event.preventDefault();
+                return false;
+            }
+            
+            // age validation (positive & within min-max)
+            let ageNum = parseInt(age, 10);
+            if(isNaN(ageNum) || ageNum <= 0) {
+                alert("❌ Enter a valid age (positive number)");
+                event.preventDefault();
+                return false;
+            }
+            if(ageNum > 100) {
+                alert("⚠️ Age cannot exceed 100 years");
+                event.preventDefault();
+                return false;
+            }
+            
+            // Optional: income min validation? already covered by min=0 but just ensure
+            const incomeVal = document.querySelector('input[name="income"]');
+            if(incomeVal && parseFloat(incomeVal.value) < 0) {
+                alert("Income cannot be negative");
+                event.preventDefault();
+                return false;
+            }
+            
+            // Name pattern double-check (browser does, but additional safety)
+            const nameField = document.querySelector('input[name="name"]');
+            if(nameField) {
+                const nameRegex = /^[A-Za-z ]+$/;
+                if(!nameRegex.test(nameField.value.trim())) {
+                    alert("Name should contain only letters and spaces");
+                    event.preventDefault();
+                    return false;
+                }
+                if(nameField.value.trim().length < 3) {
+                    alert("Name must be at least 3 characters");
+                    event.preventDefault();
+                    return false;
+                }
+            }
+            
+            // occupation select validation: must not be empty
+            const occupationSelect = document.getElementById("occupation");
+            if(!occupationSelect.value) {
+                alert("Please select an occupation category");
+                event.preventDefault();
+                return false;
+            }
+            
+            return true; // allow submission
+        }
+        
+        if(form) {
+            form.addEventListener("submit", validateForm);
+        }
+        
+        // additional dynamic: when occupation changes we also want to make any required asterisk?
+        // No extra logic required, but we keep the showFields event + set default for django context
+        const occSelect = document.getElementById("occupation");
+        if(occSelect) {
+            // prefill value from django variable if exists (ensures correct show on reload)
+            const currentOcc = occSelect.value;
+            if(currentOcc) {
+                showFields();
+            }
+            // also re-run showFields on change
+            occSelect.addEventListener("change", function() {
+                showFields();
+            });
+        }
+        
+        // formatting improvement: prevent manual entry of non-digits and limit length for phone/aadhaar fields
+        const phoneField = document.querySelector('input[name="phone"]');
+        const aadhaarField = document.querySelector('input[name="aadhaar"]');
+        
+        function enforceDigitsAndLength(e, maxLen) {
+            let input = e.target;
+            let raw = input.value.replace(/[^0-9]/g, '');
+            if(raw.length > maxLen) raw = raw.slice(0, maxLen);
+            input.value = raw;
+        }
+        
+        if(phoneField) {
+            phoneField.addEventListener('input', function(e) {
+                let val = e.target.value.replace(/\D/g, '').slice(0,10);
+                e.target.value = val;
+            });
+        }
+        if(aadhaarField) {
+            aadhaarField.addEventListener('input', function(e) {
+                let val = e.target.value.replace(/\D/g, '').slice(0,12);
+                e.target.value = val;
+            });
+        }
+        
+        // also ensure the 'age' field prevents negative numbers & beyond max
+        const ageField = document.querySelector('input[name="age"]');
+        if(ageField) {
+            ageField.addEventListener('change', function() {
+                let val = parseInt(this.value, 10);
+                if(isNaN(val)) this.value = '';
+                if(val < 1) this.value = 1;
+                if(val > 100) this.value = 100;
+            });
+        }
+        
+        const incomeField = document.querySelector('input[name="income"]');
+        if(incomeField) {
+            incomeField.addEventListener('change', function() {
+                if(parseFloat(this.value) < 0) this.value = 0;
+            });
+        }
+        
+        // final touch: make sure if any error from server side we keep fields visible based on occupation from django template
+        // we also ensure that occupation select options properly set selected value for existing profile.
+        window.addEventListener("DOMContentLoaded", function() {
+            // propagate selected attribute based on django value (if present)
+            const occSelectElem = document.getElementById("occupation");
+            if(occSelectElem) {
+                const currentVal = occSelectElem.value;
+                if(currentVal === "Farmer") showFields();
+                else if(currentVal === "Student") showFields();
+                else if(currentVal === "Employee") showFields();
+                else if(currentVal === "Business") showFields();
+                else {
+                    document.getElementById("farmer").style.display = "none";
+                    document.getElementById("student").style.display = "none";
+                    document.getElementById("employee").style.display = "none";
+                    document.getElementById("business").style.display = "none";
+                }
+            }
+            
+            // prefill phone/aadhaar display if numeric from server
+            // just ensure max length visually
+            const phonePre = document.querySelector('input[name="phone"]');
+            const aadhaarPre = document.querySelector('input[name="aadhaar"]');
+            if(phonePre && phonePre.value) phonePre.value = phonePre.value.replace(/\D/g, '').slice(0,10);
+            if(aadhaarPre && aadhaarPre.value) aadhaarPre.value = aadhaarPre.value.replace(/\D/g, '').slice(0,12);
+        });
+    })();
+</script>
+</body>
+</html>

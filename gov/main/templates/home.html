@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Government Scheme Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding-top: 70px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background: #0a2540;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    color: white;
+    z-index: 1000;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #00d4ff;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 90vh;
+    background-size: cover;
+    background-position: center;
+    animation: bgSlide 15s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes bgSlide {
+    0% {
+        background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://img.freepik.com/free-photo/man-making-his-move_53876-64862.jpg");
+    }
+    33% {
+        background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg");
+    }
+    66% {
+        background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg");
+    }
+    100% {
+        background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://img.freepik.com/free-photo/man-making-his-move_53876-64862.jpg");
+    }
+}
+
+/* ===== HERO TEXT ===== */
+.overlay {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+p {
+    margin: 20px 0;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+}
+
+.login { background: #28a745; }
+.register { background: #007bff; }
+
+/* ===== IMAGE GRID (HERO STYLE) ===== */
+.scheme-section {
+    padding: 60px 40px;
+    background: #f5f7fa;
+}
+
+.scheme-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.scheme-header h4 {
+    color: red;
+    font-size: 14px;
+}
+
+.scheme-header h1 {
+    font-size: 40px;
+}
+
+.explore-btn {
+    border: 2px solid red;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: red;
+    font-weight: bold;
+}
+
+.explore-btn:hover {
+    background: red;
+    color: white;
+}
+
+.scheme-grid {
+    display: flex;
+    gap: 20px;
+}
+
+.scheme-card {
+    position: relative;
+    width: 32%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.scheme-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.scheme-text {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.scheme-card:hover img {
+    transform: scale(1.1);
+}
+
+/* ===== FEATURES ===== */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px;
+    flex-wrap: wrap;
+}
+
+.feature-box {
+    background: white;
+    padding: 25px;
+    width: 220px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.feature-box img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #111;
+    color: white;
+    padding: 30px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-section a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>GovScheme</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/login/">Login</a>
+        <a href="/register/">Register</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="overlay">
+        <h1>Government Scheme Portal</h1>
+        <p>Find and apply for schemes easily</p>
+        <a href="/login/" class="btn login">Login</a>
+        <a href="/register/" class="btn register">Register</a>
+    </div>
+</div>
+
+<!-- IMAGE GRID -->
+<div class="scheme-section">
+
+    <div class="scheme-header">
+        <div>
+            <h4>Discover the Right Government Scheme for You</h4>
+            <h1>Find, Apply, and Track Easily</h1>
+        </div>
+      
+    </div>
+
+    <div class="scheme-grid">
+        <div class="scheme-card">
+            <img src="https://images.pexels.com/photos/2132180/pexels-photo-2132180.jpeg">
+            <div class="scheme-text">FARMER</div>
+        </div>
+
+        <div class="scheme-card">
+            <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg">
+            <div class="scheme-text">EDUCATION</div>
+        </div>
+
+        <div class="scheme-card">
+            <img src="https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg">
+            <div class="scheme-text">BUSSINESS</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+    <div class="feature-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png">
+        <h3>Register</h3>
+        <p>Create account easily</p>
+    </div>
+
+    <div class="feature-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+        <h3>AI Suggestion</h3>
+        <p>Get best schemes</p>
+    </div>
+
+    <div class="feature-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png">
+        <h3>Apply</h3>
+        <p>Apply online</p>
+    </div>
+
+    <div class="feature-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png">
+        <h3>Track</h3>
+        <p>Check status</p>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footer-container">
+        <div>
+            <h3>Links</h3>
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>Email: support@govscheme.com</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Government Scheme System
+    </div>
+</div>
+
+</body>
+</html>

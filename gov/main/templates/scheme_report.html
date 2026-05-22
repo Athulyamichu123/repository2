@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheme Distribution</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:35px;
+            color:#333;
+            font-size:34px;
+        }
+
+        .table-box{
+            background:white;
+            border-radius:18px;
+            overflow:hidden;
+            box-shadow:0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:linear-gradient(135deg, #4e73df, #1cc88a);
+            color:white;
+            padding:18px;
+            font-size:16px;
+            text-transform:uppercase;
+            letter-spacing:0.5px;
+        }
+
+        td{
+            padding:18px;
+            text-align:center;
+            border-bottom:1px solid #eee;
+            color:#444;
+            font-size:15px;
+        }
+
+        tr:nth-child(even){
+            background:#fafafa;
+        }
+
+        tr:hover{
+            background:#eef4ff;
+            transition:0.3s;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:30px;
+            text-decoration:none;
+            background:#4e73df;
+            color:white;
+            padding:12px 24px;
+            border-radius:10px;
+            transition:0.3s;
+            font-size:16px;
+        }
+
+        .back-btn:hover{
+            background:#2e59d9;
+        }
+
+        .btn-box{
+            text-align:center;
+        }
+
+        @media(max-width:700px){
+
+            body{
+                padding:20px;
+            }
+
+            .table-box{
+                overflow-x:auto;
+            }
+
+            table{
+                min-width:500px;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Scheme Distribution</h2>
+
+        <div class="table-box">
+
+            <table border="1">
+
+                <tr>
+                    <th>Scheme</th>
+                    <th>Total Applications</th>
+                </tr>
+
+                {% for d in data %}
+
+                <tr>
+                    <td>{{ d.scheme__name }}</td>
+                    <td>{{ d.total }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <div class="btn-box">
+            <a href="/gov_dashboard/" class="back-btn">Back</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

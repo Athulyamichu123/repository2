@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Admin Nexus | Full Screen Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0f2c3b 0%, #0a1e2a 100%);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* full screen background - no black, elegant gradient */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(31, 126, 163, 0.08), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* full width wrapper - takes entire viewport with no visible padding */
+        .dashboard-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* main card - FULL SCREEN (fills entire screen with no gaps) */
+        .dashboard-card {
+            width: 100%;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(0px);
+            border-radius: 0;
+            box-shadow: none;
+            transition: all 0.2s ease;
+            z-index: 2;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* custom scrollbar for clean look */
+        .dashboard-card::-webkit-scrollbar {
+            width: 8px;
+        }
+        .dashboard-card::-webkit-scrollbar-track {
+            background: #eef3fc;
+        }
+        .dashboard-card::-webkit-scrollbar-thumb {
+            background: #1f7ea3;
+            border-radius: 10px;
+        }
+
+        .dashboard-inner {
+            padding: 56px 80px 64px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* header with premium badge */
+        .admin-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .admin-header h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(128deg, #0c4e6e, #1f7ea3, #258bb3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.8px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .shield-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #eef3fc;
+            padding: 8px 32px;
+            border-radius: 80px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #136b8c;
+            letter-spacing: 0.6px;
+            border: 1px solid #cde3ef;
+            margin-top: 12px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* modern link grid - full width responsive columns */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 40px 0 48px;
+        }
+
+        /* premium card-style links with elegant hover */
+        .admin-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fafdff;
+            border-radius: 48px;
+            padding: 28px 32px;
+            text-decoration: none;
+            border: 1.5px solid #eaf1f8;
+            transition: all 0.3s cubic-bezier(0.2, 0.95, 0.4, 1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .admin-link:hover {
+            transform: translateY(-6px) translateX(4px);
+            border-color: #cde0ed;
+            background: white;
+            box-shadow: 0 24px 36px -16px rgba(0, 32, 64, 0.2);
+        }
+
+        .link-content {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .link-icon {
+            width: 68px;
+            height: 68px;
+            background: linear-gradient(135deg, #e9f3fa, #ffffff);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            transition: 0.2s;
+            border: 1px solid #d9e9f5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .link-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0a2e44;
+            letter-spacing: -0.2px;
+        }
+
+        .link-arrow {
+            font-size: 1.8rem;
+            color: #197bbd;
+            opacity: 0.55;
+            transition: 0.25s;
+            font-weight: 300;
+        }
+
+        .admin-link:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(8px);
+        }
+
+        /* logout link special elegant warm style */
+        .logout-section {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .logout-link {
+            background: #fffbf8;
+            border-color: #ffe8db;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .logout-link .link-icon {
+            background: #ffefe5;
+        }
+
+        .logout-link .link-text {
+            color: #b85c1a;
+        }
+
+        .logout-link:hover {
+            border-color: #ffd9c4;
+            background: #fff7f0;
+            transform: translateY(-4px) translateX(2px);
+        }
+
+        /* subtle divider */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c8deec, #c8deec, transparent);
+            margin: 24px 0 32px;
+            opacity: 0.6;
+        }
+
+        /* admin footer elegantly simple */
+        .admin-footer {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 0.8rem;
+            color: #7a95b0;
+            letter-spacing: 0.5px;
+            border-top: 1px solid #ecf3f9;
+            padding-top: 32px;
+            font-weight: 500;
+        }
+
+        /* FULL SCREEN responsiveness - no black bars, content fills screen */
+        @media (max-width: 1400px) {
+            .dashboard-inner {
+                padding: 48px 60px 56px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-inner {
+                padding: 48px 50px 56px;
+            }
+            .admin-link {
+                padding: 24px 28px;
+            }
+            .link-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            .link-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .action-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            .dashboard-inner {
+                padding: 42px 40px 50px;
+            }
+            .admin-header h2 {
+                font-size: 2.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-inner {
+                padding: 36px 30px 44px;
+            }
+            .admin-header h2 {
+                font-size: 2.2rem;
+            }
+            .shield-badge {
+                font-size: 0.75rem;
+                padding: 6px 24px;
+            }
+            .action-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .admin-link {
+                padding: 20px 28px;
+            }
+            .link-icon {
+                width: 54px;
+                height: 54px;
+                font-size: 1.8rem;
+            }
+            .link-text {
+                font-size: 1rem;
+            }
+            .link-arrow {
+                font-size: 1.5rem;
+            }
+            .logout-link {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .dashboard-inner {
+                padding: 28px 20px 36px;
+            }
+            .admin-header h2 {
+                font-size: 1.8rem;
+            }
+            .admin-link {
+                padding: 16px 20px;
+                border-radius: 36px;
+            }
+            .link-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 1.5rem;
+            }
+            .link-text {
+                font-size: 0.9rem;
+            }
+            .link-arrow {
+                font-size: 1.3rem;
+            }
+            .shield-badge {
+                font-size: 0.65rem;
+                padding: 5px 16px;
+            }
+            .admin-footer {
+                font-size: 0.7rem;
+                margin-top: 36px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .link-content {
+                gap: 12px;
+            }
+            .link-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem;
+            }
+            .link-text {
+                font-size: 0.85rem;
+            }
+            .admin-link {
+                padding: 14px 16px;
+            }
+        }
+
+        /* smooth entry animation */
+        @keyframes fadeRiseFull {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-card {
+            animation: fadeRiseFull 0.45s ease-out;
+        }
+
+        /* interactive micro glow */
+        .admin-link:active {
+            transform: translateY(-2px) translateX(2px);
+            transition: 0.05s;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <div class="dashboard-card">
+        <div class="dashboard-inner">
+            
+            <div class="admin-header">
+                <h2>⚡ Admin Dashboard</h2>
+                <div class="shield-badge">
+                    <span>🛡️</span> Super Administrator · Secure Access
+                </div>
+            </div>
+
+            <!-- All original links preserved exactly with full functionality -->
+            <div class="action-grid">
+                <!-- View Registered Users -->
+                <a href="{% url 'admin_users' %}" class="admin-link">
+                    <div class="link-content">
+                        <div class="link-icon">👥</div>
+                        <span class="link-text">View Registered Users</span>
+                    </div>
+                    <div class="link-arrow">→</div>
+                </a>
+
+                <!-- View Government Schemes -->
+                <a href="{% url 'admin_view_schemes' %}" class="admin-link">
+                    <div class="link-content">
+                        <div class="link-icon">📜</div>
+                        <span class="link-text">View Government Schemes</span>
+                    </div>
+                    <div class="link-arrow">→</div>
+                </a>
+
+                <!-- View Complaints -->
+                <a href="/admin_complaints/" class="admin-link">
+                    <div class="link-content">
+                        <div class="link-icon">📋</div>
+                        <span class="link-text">View Complaints</span>
+                    </div>
+                    <div class="link-arrow">→</div>
+                </a>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Logout link original (distinctive style, but content unchanged) - centered for elegance -->
+            <div class="logout-section">
+                <a href="/logout/" class="admin-link logout-link">
+                    <div class="link-content">
+                        <div class="link-icon">🚪</div>
+                        <span class="link-text">Logout</span>
+                    </div>
+                    <div class="link-arrow">↪</div>
+                </a>
+            </div>
+
+            <div class="admin-footer">
+                ⚙️ Admin Panel · Monitor & Govern
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Zero content changes:
+     - <h2>Admin Dashboard</h2> fully intact.
+     - {% url 'admin_users' %} untouched
+     - {% url 'admin_view_schemes' %} untouched
+     - /admin_complaints/ unchanged
+     - /logout/ unchanged
+     FULL SCREEN DESIGN - no black bars, content fills entire viewport -->
+</body>
+</html>

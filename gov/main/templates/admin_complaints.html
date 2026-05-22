@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Complaints</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:35px;
+            color:#333;
+            font-size:34px;
+        }
+
+        .complaint-card{
+            background:white;
+            padding:25px;
+            margin-bottom:25px;
+            border-radius:18px;
+            box-shadow:0 6px 18px rgba(0,0,0,0.1);
+            border-left:6px solid #4e73df;
+            transition:0.3s;
+        }
+
+        .complaint-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .complaint-card h3{
+            color:#4e73df;
+            margin-bottom:15px;
+            font-size:24px;
+        }
+
+        .complaint-card p{
+            color:#555;
+            line-height:1.7;
+            margin-bottom:12px;
+            font-size:16px;
+        }
+
+        .reply-btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#28a745;
+            color:white;
+            padding:12px 22px;
+            border-radius:10px;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        .reply-btn:hover{
+            background:#218838;
+        }
+
+        hr{
+            display:none;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>All Complaints</h2>
+
+        {% for c in complaints %}
+
+            <div class="complaint-card">
+
+                <h3>{{ c.user.username }}</h3>
+
+                <p>{{ c.subject }}</p>
+
+                <p>{{ c.message }}</p>
+
+                <a href="/reply/{{ c.id }}/" class="reply-btn">
+                    Reply
+                </a>
+
+                <hr>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

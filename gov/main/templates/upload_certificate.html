@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Income Certificate</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(to right, #dbeafe, #eff6ff);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:400px;
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#1e3a8a;
+        }
+
+        .scheme-name{
+            text-align:center;
+            margin-bottom:20px;
+            color:#555;
+            font-size:15px;
+        }
+
+        .error{
+            background:#fee2e2;
+            color:#b91c1c;
+            padding:10px;
+            border-radius:8px;
+            margin-bottom:15px;
+            text-align:center;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        input[type="file"]{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            margin-bottom:25px;
+            background:#f9fafb;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#2563eb;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .note{
+            margin-top:15px;
+            font-size:13px;
+            color:#666;
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Upload Income Certificate</h2>
+
+        <p class="scheme-name">
+            Applying for: <strong>{{ scheme.name }}</strong>
+        </p>
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>Select Certificate</label>
+
+            <input type="file" name="certificate" required>
+
+            <button type="submit">
+                Submit Application
+            </button>
+        </form>
+
+        <p class="note">
+            Upload a valid income certificate in PDF or image format.
+        </p>
+
+    </div>
+
+</body>
+</html>

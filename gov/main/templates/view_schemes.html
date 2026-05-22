@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Schemes</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f7fb;
+            padding:40px;
+        }
+
+        .container{
+            max-width:1300px;
+            margin:auto;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:40px;
+            color:#1e3a5f;
+            font-size:40px;
+            font-weight:bold;
+        }
+
+        .scheme-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));
+            gap:25px;
+        }
+
+        .scheme-card{
+            background:white;
+            padding:28px;
+            border-radius:22px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.08);
+            transition:0.3s;
+            border-top:7px solid #4e73df;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .scheme-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .scheme-card h3{
+            color:#2b4ea2;
+            margin-bottom:20px;
+            font-size:28px;
+        }
+
+        .scheme-card p{
+            margin-bottom:12px;
+            color:#555;
+            line-height:1.7;
+            font-size:15px;
+        }
+
+        .scheme-card strong{
+            color:#222;
+        }
+
+        .date-box{
+            background:#eef4ff;
+            padding:14px;
+            border-radius:12px;
+            margin-top:15px;
+            border-left:5px solid #4e73df;
+        }
+
+        .date-box p{
+            margin-bottom:8px;
+            font-size:14px;
+            color:#333;
+        }
+
+        .btn-group{
+            margin-top:25px;
+            display:flex;
+            gap:12px;
+        }
+
+        .edit-btn{
+            text-decoration:none;
+            background:#007bff;
+            color:white;
+            padding:11px 20px;
+            border-radius:10px;
+            transition:0.3s;
+            font-size:15px;
+            font-weight:bold;
+        }
+
+        .edit-btn:hover{
+            background:#0056b3;
+        }
+
+        .delete-btn{
+            padding:11px 20px;
+            background:#dc3545;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            transition:0.3s;
+            font-size:15px;
+            font-weight:bold;
+        }
+
+        .delete-btn:hover{
+            background:#b02a37;
+        }
+
+        .empty-box{
+            background:white;
+            padding:40px;
+            border-radius:18px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+            color:#777;
+            font-size:20px;
+            max-width:500px;
+            margin:40px auto;
+        }
+
+        @media(max-width:768px){
+
+            body{
+                padding:20px;
+            }
+
+            h2{
+                font-size:30px;
+            }
+
+            .scheme-card{
+                padding:22px;
+            }
+
+            .scheme-card h3{
+                font-size:24px;
+            }
+
+            .btn-group{
+                flex-direction:column;
+            }
+
+            .edit-btn,
+            .delete-btn{
+                width:100%;
+                text-align:center;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>All Schemes</h2>
+
+        <div class="scheme-grid">
+
+            {% for s in schemes %}
+
+            <div class="scheme-card">
+
+                <h3>{{ s.name }}</h3>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ s.description }}
+                </p>
+
+                <p>
+                    <strong>Minimum Age:</strong>
+                    {{ s.min_age }}
+                </p>
+
+                <p>
+                    <strong>Maximum Income:</strong>
+                    ₹ {{ s.max_income }}
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ s.category }}
+                </p>
+
+                <!-- START & END DATE -->
+
+                <div class="date-box">
+
+                    <p>
+                        <strong>📅 Start Date:</strong>
+                        {{ s.start_date }}
+                    </p>
+
+                    <p>
+                        <strong>⏳ End Date:</strong>
+                        {{ s.end_date }}
+                    </p>
+
+                </div>
+
+                <!-- FARMER -->
+
+                {% if s.category == "Farmer" %}
+
+                    <p>
+                        <strong>Minimum Land Size:</strong>
+                        {{ s.min_land_size }}
+                    </p>
+
+                {% endif %}
+
+                <!-- STUDENT -->
+
+                {% if s.category == "Student" %}
+
+                    <p>
+                        <strong>Education Level:</strong>
+                        {{ s.education_level }}
+                    </p>
+
+                {% endif %}
+
+                <!-- EMPLOYEE -->
+
+                {% if s.category == "Employee" %}
+
+                    <p>
+                        <strong>Minimum Salary:</strong>
+                        ₹ {{ s.min_salary }}
+                    </p>
+
+                {% endif %}
+
+                <!-- BUSINESS -->
+
+                {% if s.category == "Business" %}
+
+                    <p>
+                        <strong>Business Type:</strong>
+                        {{ s.business_type }}
+                    </p>
+
+                {% endif %}
+
+                <div class="btn-group">
+
+                    <!-- EDIT BUTTON -->
+
+                    <a href="{% url 'edit_scheme' s.id %}"
+                       class="edit-btn">
+
+                       Edit
+
+                    </a>
+
+                    <!-- DELETE BUTTON -->
+
+                    <form action="{% url 'delete_scheme' s.id %}"
+                          method="post"
+                          style="display:inline;">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-box">
+
+                <p>📭 No schemes available.</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

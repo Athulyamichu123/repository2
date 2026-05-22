@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Scheme | Government Welfare Portal</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:linear-gradient(135deg,#eef6ff,#f8fbff);
+            min-height:100vh;
+            padding:40px 20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .scheme-container{
+            width:100%;
+            max-width:760px;
+            background:white;
+            border-radius:30px;
+            overflow:hidden;
+            box-shadow:0 10px 35px rgba(0,0,0,0.08);
+            animation:fadeUp 0.4s ease;
+        }
+
+        .scheme-header{
+            background:linear-gradient(135deg,#2d8cff,#5fa8ff);
+            padding:30px;
+        }
+
+        .scheme-header h2{
+            color:white;
+            font-size:32px;
+            margin-bottom:8px;
+        }
+
+        .scheme-header p{
+            color:rgba(255,255,255,0.9);
+            font-size:14px;
+        }
+
+        .scheme-form{
+            padding:35px;
+        }
+
+        .form-group{
+            margin-bottom:22px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            font-size:14px;
+            font-weight:700;
+            color:#234;
+            text-transform:uppercase;
+            letter-spacing:0.5px;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:14px 18px;
+            border:1.5px solid #dce8f5;
+            border-radius:18px;
+            font-size:15px;
+            background:#fbfdff;
+            outline:none;
+            transition:0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+            border-color:#2d8cff;
+            box-shadow:0 0 0 4px rgba(45,140,255,0.12);
+        }
+
+        textarea{
+            resize:vertical;
+            min-height:120px;
+        }
+
+        .field-box{
+            background:#f6faff;
+            padding:22px;
+            border-radius:22px;
+            margin-bottom:22px;
+            border-left:5px solid #2d8cff;
+        }
+
+        .submit-btn{
+            width:100%;
+            border:none;
+            padding:16px;
+            border-radius:50px;
+            background:linear-gradient(135deg,#2d8cff,#5fa8ff);
+            color:white;
+            font-size:16px;
+            font-weight:700;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .submit-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 12px 25px rgba(45,140,255,0.25);
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:768px){
+
+            .scheme-form{
+                padding:25px;
+            }
+
+            .scheme-header h2{
+                font-size:26px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="scheme-container">
+
+    <div class="scheme-header">
+
+        <h2>✏️ Edit Scheme</h2>
+
+        <p>
+            Modify welfare scheme details and eligibility criteria
+        </p>
+
+    </div>
+
+    <div class="scheme-form">
+
+        <form method="post" onsubmit="return validateForm()">
+
+            {% csrf_token %}
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label>Scheme Name</label>
+
+                <input type="text"
+                       name="name"
+                       value="{{ scheme.name }}"
+                       id="name">
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <textarea name="description"
+                          id="description">{{ scheme.description }}</textarea>
+
+            </div>
+
+            <!-- MIN AGE -->
+
+            <div class="form-group">
+
+                <label>Minimum Age</label>
+
+                <input type="number"
+                       name="min_age"
+                       value="{{ scheme.min_age }}"
+                       id="min_age">
+
+            </div>
+
+            <!-- MAX INCOME -->
+
+            <div class="form-group">
+
+                <label>Maximum Income (₹)</label>
+
+                <input type="number"
+                       name="max_income"
+                       value="{{ scheme.max_income }}"
+                       id="max_income">
+
+            </div>
+
+            <!-- START DATE -->
+
+            <div class="form-group">
+
+                <label>Start Date</label>
+
+                <input type="date"
+                       name="start_date"
+                       value="{{ scheme.start_date|date:'Y-m-d' }}"
+                       id="start_date">
+
+            </div>
+
+            <!-- END DATE -->
+
+            <div class="form-group">
+
+                <label>End Date</label>
+
+                <input type="date"
+                       name="end_date"
+                       value="{{ scheme.end_date|date:'Y-m-d' }}"
+                       id="end_date">
+
+            </div>
+
+            <!-- CATEGORY -->
+
+            <div class="form-group">
+
+                <label>Category</label>
+
+                <select name="category"
+                        id="category"
+                        onchange="showFields()">
+
+                    <option value="Student"
+                        {% if scheme.category == 'Student' %}selected{% endif %}>
+                        Student
+                    </option>
+
+                    <option value="Employee"
+                        {% if scheme.category == 'Employee' %}selected{% endif %}>
+                        Employee
+                    </option>
+
+                    <option value="Farmer"
+                        {% if scheme.category == 'Farmer' %}selected{% endif %}>
+                        Farmer
+                    </option>
+
+                    <option value="Business"
+                        {% if scheme.category == 'Business' %}selected{% endif %}>
+                        Business
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- FARMER -->
+
+            <div id="farmer_fields" class="field-box">
+
+                <div class="form-group">
+
+                    <label>Minimum Land Size</label>
+
+                    <input type="number"
+                           name="min_land_size"
+                           value="{{ scheme.min_land_size }}"
+                           id="min_land_size"
+                           step="0.1">
+
+                </div>
+
+            </div>
+
+            <!-- STUDENT -->
+
+            <div id="student_fields" class="field-box">
+
+                <div class="form-group">
+
+                    <label>Education Level</label>
+
+                    <input type="text"
+                           name="education_level"
+                           value="{{ scheme.education_level }}"
+                           id="education_level">
+
+                </div>
+
+            </div>
+
+            <!-- EMPLOYEE -->
+
+            <div id="employee_fields" class="field-box">
+
+                <div class="form-group">
+
+                    <label>Minimum Salary</label>
+
+                    <input type="number"
+                           name="min_salary"
+                           value="{{ scheme.min_salary }}"
+                           id="min_salary">
+
+                </div>
+
+            </div>
+
+            <!-- BUSINESS -->
+
+            <div id="business_fields" class="field-box">
+
+                <div class="form-group">
+
+                    <label>Business Type</label>
+
+                    <input type="text"
+                           name="business_type"
+                           value="{{ scheme.business_type }}"
+                           id="business_type">
+
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit" class="submit-btn">
+
+                ✓ Update Scheme
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function showFields(){
+
+    let category =
+    document.getElementById("category").value;
+
+    document.getElementById("farmer_fields").style.display = "none";
+    document.getElementById("student_fields").style.display = "none";
+    document.getElementById("employee_fields").style.display = "none";
+    document.getElementById("business_fields").style.display = "none";
+
+    if(category == "Farmer"){
+        document.getElementById("farmer_fields").style.display = "block";
+    }
+
+    else if(category == "Student"){
+        document.getElementById("student_fields").style.display = "block";
+    }
+
+    else if(category == "Employee"){
+        document.getElementById("employee_fields").style.display = "block";
+    }
+
+    else if(category == "Business"){
+        document.getElementById("business_fields").style.display = "block";
+    }
+
+}
+
+function validateForm(){
+
+    let name =
+    document.getElementById("name").value.trim();
+
+    let description =
+    document.getElementById("description").value.trim();
+
+    let min_age =
+    document.getElementById("min_age").value;
+
+    let max_income =
+    document.getElementById("max_income").value;
+
+    let start_date =
+    document.getElementById("start_date").value;
+
+    let end_date =
+    document.getElementById("end_date").value;
+
+    let category =
+    document.getElementById("category").value;
+
+    if(name == ""){
+        alert("Please enter scheme name");
+        return false;
+    }
+
+    if(description == ""){
+        alert("Please enter description");
+        return false;
+    }
+
+    if(min_age == "" || min_age < 0){
+        alert("Enter valid minimum age");
+        return false;
+    }
+
+    if(max_income == "" || max_income < 0){
+        alert("Enter valid maximum income");
+        return false;
+    }
+
+    if(start_date == ""){
+        alert("Please select start date");
+        return false;
+    }
+
+    if(end_date == ""){
+        alert("Please select end date");
+        return false;
+    }
+
+    if(end_date < start_date){
+        alert("End date must be greater than start date");
+        return false;
+    }
+
+    if(category == "Farmer"){
+
+        let land =
+        document.getElementById("min_land_size").value;
+
+        if(land == "" || land <= 0){
+            alert("Enter valid minimum land size");
+            return false;
+        }
+    }
+
+    if(category == "Student"){
+
+        let edu =
+        document.getElementById("education_level").value.trim();
+
+        if(edu == ""){
+            alert("Enter education level");
+            return false;
+        }
+    }
+
+    if(category == "Employee"){
+
+        let salary =
+        document.getElementById("min_salary").value;
+
+        if(salary == "" || salary <= 0){
+            alert("Enter valid minimum salary");
+            return false;
+        }
+    }
+
+    if(category == "Business"){
+
+        let business =
+        document.getElementById("business_type").value.trim();
+
+        if(business == ""){
+            alert("Enter business type");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+window.onload = showFields;
+
+</script>
+
+</body>
+</html>

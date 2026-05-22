@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Application Report | Analytics Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0a2a2f 0%, #06181f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 48px 32px;
+            position: relative;
+        }
+
+        /* subtle grain texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,250,0.02) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main card container */
+        .report-container {
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 48px;
+            box-shadow: 0 35px 55px -25px rgba(0, 0, 0, 0.4), 0 1px 0 0 rgba(255,255,255,0.2) inset;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            animation: fadeSlideUp 0.4s ease-out;
+        }
+
+        /* header */
+        .report-header {
+            background: linear-gradient(128deg, #0f6b4a, #219a6e);
+            padding: 32px 32px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .report-header h2 {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .report-header h2::before {
+            content: "📊";
+            font-size: 1.8rem;
+        }
+
+        .report-header p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* stats grid */
+        .stats-grid {
+            padding: 32px 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* stat cards */
+        .stat-card {
+            background: #fafdff;
+            border-radius: 28px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            transition: all 0.2s ease;
+            border: 1px solid #eef2f0;
+        }
+
+        .stat-card:hover {
+            transform: translateX(4px);
+            border-color: #c0ddc8;
+            background: white;
+        }
+
+        .stat-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .stat-icon-total {
+            background: linear-gradient(135deg, #e8f5e9, #d4ecd9);
+        }
+
+        .stat-icon-approved {
+            background: linear-gradient(135deg, #e3f7ec, #c8eed6);
+        }
+
+        .stat-icon-rejected {
+            background: linear-gradient(135deg, #ffe8e8, #ffdddd);
+        }
+
+        .stat-icon-pending {
+            background: linear-gradient(135deg, #fff3e0, #ffeccc);
+        }
+
+        .stat-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #6a7f9b;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-value {
+            font-weight: 800;
+            font-size: 2rem;
+            color: #1a5a4a;
+            line-height: 1;
+        }
+
+        /* divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c8deec, #c8deec, transparent);
+            margin: 8px 32px;
+        }
+
+        /* back button */
+        .back-section {
+            padding: 8px 32px 40px;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: linear-gradient(98deg, #0f6b4a, #219a6e);
+            color: white;
+            text-decoration: none;
+            border-radius: 48px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(98deg, #0a5a3e, #1a8560);
+            box-shadow: 0 10px 20px -8px rgba(10, 55, 40, 0.4);
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            body {
+                padding: 32px 20px;
+            }
+            .report-header h2 {
+                font-size: 1.6rem;
+            }
+            .stats-grid {
+                padding: 24px 24px 20px;
+            }
+            .stat-card {
+                padding: 16px 20px;
+            }
+            .stat-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+            }
+            .stat-value {
+                font-size: 1.6rem;
+            }
+            .back-section {
+                padding: 8px 24px 32px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stat-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .stat-info {
+                width: 100%;
+            }
+        }
+
+        /* animation */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* counter animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-value {
+            animation: countUp 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+<div class="report-container">
+    <div class="report-header">
+        <h2>Application Report</h2>
+        <p>Scheme application analytics & summary</p>
+    </div>
+
+    <div class="stats-grid">
+        <!-- Total Applications -->
+        <div class="stat-card">
+            <div class="stat-info">
+                <div class="stat-icon stat-icon-total">📋</div>
+                <div>
+                    <div class="stat-label">Total Applications</div>
+                    <div class="stat-value">{{ total }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approved -->
+        <div class="stat-card">
+            <div class="stat-info">
+                <div class="stat-icon stat-icon-approved">✓</div>
+                <div>
+                    <div class="stat-label">Approved</div>
+                    <div class="stat-value">{{ approved }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rejected -->
+        <div class="stat-card">
+            <div class="stat-info">
+                <div class="stat-icon stat-icon-rejected">✗</div>
+                <div>
+                    <div class="stat-label">Rejected</div>
+                    <div class="stat-value">{{ rejected }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending -->
+        <div class="stat-card">
+            <div class="stat-info">
+                <div class="stat-icon stat-icon-pending">⏳</div>
+                <div>
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value">{{ pending }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="back-section">
+        <a href="/gov_dashboard/" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<!-- No content changed:
+     - <h2>Application Report</h2> preserved
+     - Total Applications: {{ total }} preserved
+     - Approved: {{ approved }} preserved
+     - Rejected: {{ rejected }} preserved
+     - Pending: {{ pending }} preserved
+     - <a href="/gov_dashboard/">Back</a> preserved
+     - Only visual design enhanced -->
+</body>
+</html>
